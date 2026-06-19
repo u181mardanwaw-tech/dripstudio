@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIP STUDIO — Sklep z ubraniami</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAWIGACJA -->
+  <header class="navbar">
+    <div class="nav-logo">DRIP<span>STUDIO</span></div>
+    <nav class="nav-links">
+      <a href="#produkty">Produkty</a>
+      <a href="#kategorie">Kategorie</a>
+      <a href="#o-nas">O nas</a>
+      <a href="#kontakt" class="nav-cta">Kontakt</a>
+    </nav>
+    <button class="nav-burger" aria-label="Menu" onclick="toggleMenu()">&#9776;</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Nowa kolekcja — Wiosna 2025</p>
+      <h1 class="hero-title">Ubierz się<br /><span>w swój styl.</span></h1>
+      <p class="hero-desc">Odzież dla tych, którzy nie boją się wyróżniać. Minimalizm spotyka ulicę.</p>
+      <a href="#produkty" class="btn-primary">Zobacz kolekcję</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hero-card--big">
+        <div class="hero-badge">NOWOŚĆ</div>
+        <div class="hero-img-placeholder hero-img-1"></div>
+        <p>Oversized Tee</p>
+      </div>
+      <div class="hero-card hero-card--small">
+        <div class="hero-img-placeholder hero-img-2"></div>
+        <p>Cargo Pants</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORIE -->
+  <section class="kategorie" id="kategorie">
+    <h2 class="section-title">Kategorie</h2>
+    <div class="kategorie-grid">
+      <div class="kat-item kat-item--wide fade-in">
+        <div class="kat-img kat-img-1"></div>
+        <div class="kat-label">Koszulki & Bluzy</div>
+      </div>
+      <div class="kat-item fade-in">
+        <div class="kat-img kat-img-2"></div>
+        <div class="kat-label">Spodnie</div>
+      </div>
+      <div class="kat-item fade-in">
+        <div class="kat-img kat-img-3"></div>
+        <div class="kat-label">Akcesoria</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUKTY -->
+  <section class="produkty" id="produkty">
+    <h2 class="section-title">Nasze produkty</h2>
+    <div class="filtry">
+      <button class="filtr-btn active" onclick="filterProducts('all', this)">Wszystkie</button>
+      <button class="filtr-btn" onclick="filterProducts('koszulki', this)">Koszulki</button>
+      <button class="filtr-btn" onclick="filterProducts('spodnie', this)">Spodnie</button>
+      <button class="filtr-btn" onclick="filterProducts('akcesoria', this)">Akcesoria</button>
+    </div>
+    <div class="produkty-grid" id="produkty-grid">
+
+      <div class="produkt-karta fade-in" data-kat="koszulki">
+        <div class="produkt-img prod-img-1">
+          <span class="produkt-tag">BESTSELLER</span>
+        </div>
+        <div class="produkt-info">
+          <h3>Oversized Tee "Blank"</h3>
+          <p class="produkt-opis">Klasyczny krój, premium bawełna 240g. Dostępny w 6 kolorach.</p>
+          <div class="produkt-footer">
+            <span class="produkt-cena">89 zł</span>
+            <button class="btn-koszyk" onclick="dodajDoKoszyka(this)">+ Dodaj</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produkt-karta fade-in" data-kat="spodnie">
+        <div class="produkt-img prod-img-2">
+          <span class="produkt-tag produkt-tag--new">NOWE</span>
+        </div>
+        <div class="produkt-info">
+          <h3>Cargo Pants "Urban"</h3>
+          <p class="produkt-opis">Szerokie kieszenie, elastyczny pas. Idealne na co dzień.</p>
+          <div class="produkt-footer">
+            <span class="produkt-cena">199 zł</span>
+            <button class="btn-koszyk" onclick="dodajDoKoszyka(this)">+ Dodaj</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produkt-karta fade-in" data-kat="koszulki">
+        <div class="produkt-img prod-img-3"></div>
+        <div class="produkt-info">
+          <h3>Hoodie "Studio"</h3>
+          <p class="produkt-opis">Gruba bluza z kapturem, haft na klatce. Unisex.</p>
+          <div class="produkt-footer">
+            <span class="produkt-cena">249 zł</span>
+            <button class="btn-koszyk" onclick="dodajDoKoszyka(this)">+ Dodaj</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produkt-karta fade-in" data-kat="akcesoria">
+        <div class="produkt-img prod-img-4">
+          <span class="produkt-tag">HIT</span>
+        </div>
+        <div class="produkt-info">
+          <h3>Czapka "Logo 6-panel"</h3>
+          <p class="produkt-opis">Strukturalna czapka z naszytym logo. One size.</p>
+          <div class="produkt-footer">
+            <span class="produkt-cena">79 zł</span>
+            <button class="btn-koszyk" onclick="dodajDoKoszyka(this)">+ Dodaj</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produkt-karta fade-in" data-kat="spodnie">
+        <div class="produkt-img prod-img-5"></div>
+        <div class="produkt-info">
+          <h3>Jogger "Slim Fit"</h3>
+          <p class="produkt-opis">Zwężane ku dołowi, ściągacz w kostce. Dresowy materiał.</p>
+          <div class="produkt-footer">
+            <span class="produkt-cena">149 zł</span>
+            <button class="btn-koszyk" onclick="dodajDoKoszyka(this)">+ Dodaj</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produkt-karta fade-in" data-kat="akcesoria">
+        <div class="produkt-img prod-img-6"></div>
+        <div class="produkt-info">
+          <h3>Torba "Tote Drip"</h3>
+          <p class="produkt-opis">Płócienna torba z nadrukiem. Pojemna, lekka, ikoniczna.</p>
+          <div class="produkt-footer">
+            <span class="produkt-cena">59 zł</span>
+            <button class="btn-koszyk" onclick="dodajDoKoszyka(this)">+ Dodaj</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- O NAS -->
+  <section class="o-nas" id="o-nas">
+    <div class="o-nas-content">
+      <p class="hero-eyebrow">Kim jesteśmy</p>
+      <h2 class="section-title left">O nas</h2>
+      <p class="o-nas-tekst">
+        DRIP STUDIO to polska marka odzieżowa założona w 2021 roku w Warszawie. Tworzymy ubrania dla ludzi, którzy cenią jakość, minimalizm i oryginalny styl uliczny. Każdy projekt powstaje z myślą o trwałości i ponadczasowości — bez sezonowych trendów, które znikają po miesiącu.
+      </p>
+      <p class="o-nas-tekst">
+        Współpracujemy wyłącznie z certyfikowanymi fabrykami w Polsce i Europie. Dbamy o środowisko — nasze opakowania są w 100% z materiałów z recyklingu.
+      </p>
+      <div class="o-nas-stats">
+        <div class="stat">
+          <span class="stat-liczba">3+</span>
+          <span class="stat-opis">lata na rynku</span>
+        </div>
+        <div class="stat">
+          <span class="stat-liczba">12k</span>
+          <span class="stat-opis">zadowolonych klientów</span>
+        </div>
+        <div class="stat">
+          <span class="stat-liczba">100%</span>
+          <span class="stat-opis">wyprodukowane w Europie</span>
+        </div>
+      </div>
+    </div>
+    <div class="o-nas-visual">
+      <div class="o-nas-img"></div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="kontakt" id="kontakt">
+    <h2 class="section-title">Kontakt</h2>
+    <div class="kontakt-grid">
+      <div class="kontakt-info">
+        <p><strong>E-mail:</strong> kontakt@dripstudio.pl</p>
+        <p><strong>Telefon:</strong> +48 500 123 456</p>
+        <p><strong>Adres:</strong> ul. Mokotowska 12, 00-561 Warszawa</p>
+        <p><strong>Godziny:</strong> Pon–Pt 9:00–17:00</p>
+      </div>
+      <div class="kontakt-form">
+        <div class="form-group">
+          <label for="imie">Imię i nazwisko</label>
+          <input type="text" id="imie" placeholder="Jan Kowalski" alt="Pole na imię i nazwisko" />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="jan@example.com" alt="Pole na adres e-mail" />
+        </div>
+        <div class="form-group">
+          <label for="wiadomosc">Wiadomość</label>
+          <textarea id="wiadomosc" rows="4" placeholder="Twoja wiadomość..." alt="Pole na wiadomość"></textarea>
+        </div>
+        <button class="btn-primary" onclick="wyslijFormularz()">Wyślij wiadomość</button>
+        <p class="form-status" id="form-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOPKA -->
+  <footer class="stopka">
+    <div class="stopka-logo">DRIP<span>STUDIO</span></div>
+    <p class="stopka-copy">&copy; 2025 DRIP STUDIO. Wszelkie prawa zastrzeżone.</p>
+    <nav class="stopka-links">
+      <a href="#produkty">Produkty</a>
+      <a href="#kategorie">Kategorie</a>
+      <a href="#o-nas">O nas</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </footer>
+
+  <!-- KOSZYK TOAST -->
+  <div class="toast" id="toast">✓ Dodano do koszyka!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
